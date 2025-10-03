@@ -1,0 +1,63 @@
+﻿@model Acd_Case_Business.Dtos.CarDtos.AddBasicCarDto
+
+@{
+    ViewBag.Title = "Araç Ekle";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<div class="container mt-5">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h4>Araç Ekle</h4>
+        </div>
+        <div class="card-body">
+            @if (ViewBag.Message != null)
+            {
+                <div class="alert alert-info">@ViewBag.Message</div>
+            }
+
+            @using (Html.BeginForm("Add", "Car", FormMethod.Post, new { @class = "needs-validation", novalidate = "novalidate" }))
+            {
+                <div class="mb-3">
+                    <label class="form-label">Plaka</label>
+                    @Html.TextBoxFor(m => m.LicensePlate, new { @class = "form-control", placeholder = "Plaka giriniz", required = "required" })
+                    <div class="invalid-feedback">
+                        Plaka zorunludur.
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Araç İsmi</label>
+                    @Html.TextBoxFor(m => m.CarName, new { @class = "form-control", placeholder = "Araç ismi giriniz", required = "required" })
+                    <div class="invalid-feedback">
+                        Araç ismi zorunludur.
+                    </div>
+                </div>
+
+
+
+                <button type="submit" class="btn btn-success">Ekle</button>
+                <a href="@Url.Action("Index", "Car")" class="btn btn-secondary ms-2">İptal</a>
+            }
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Bootstrap form validation
+    (function () {
+        'use strict';
+        var forms = document.querySelectorAll('.needs-validation');
+        Array.prototype.slice.call(forms).forEach(function (form) {
+            form.addEventListener('submit', function (event) {
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            }, false);
+        });
+    })();
+</script>

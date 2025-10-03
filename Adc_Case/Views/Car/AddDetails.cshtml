@@ -1,0 +1,39 @@
+﻿@model Acd_Case_Business.Dtos.CarDtos.AddDetailCarDto
+
+@{
+    ViewBag.Title = "Araç Detay Ekle / Güncelle";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<div class="container mt-5">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h4>Araç Detayları Ekle / Güncelle</h4>
+        </div>
+        <div class="card-body">
+            @using (Html.BeginForm("AddDetails", "Car", FormMethod.Post))
+            {
+
+                @Html.HiddenFor(model => model.Id, new { Value = ViewBag.CarId })
+
+                <div class="mb-3">
+                    @Html.LabelFor(model => model.ActiveWorkingTime, "Aktif Çalışma Süresi (saat)", new { @class = "form-label" })
+                    @Html.TextBoxFor(model => model.ActiveWorkingTime, new { @class = "form-control", type = "number", step = "0.1", min = "0" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(model => model.MaintananceTime, "Bakım Süresi (saat)", new { @class = "form-label" })
+                    @Html.TextBoxFor(model => model.MaintananceTime, new { @class = "form-control", type = "number", step = "0.1", min = "0" })
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    <i class="bi bi-save"></i> Kaydet
+                </button>
+                <a href="@Url.Action("Index", "Car")" class="btn btn-secondary">Geri Dön</a>
+            }
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
